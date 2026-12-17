@@ -1,5 +1,101 @@
-<!DOCTYPE html><html  lang="zh-CN"><head><title data-rh="true"></title><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="DietAgent"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="format-detection" content="telephone=no"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/icons/icon-192.png"/><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/><title>DietAgent</title><style>:root {--da-canvas:#F3F5F7;--da-canvas-glow-blue:rgba(208,225,255,.30);--da-canvas-glow-green:rgba(211,239,225,.25);--da-surface:rgba(255,255,255,.86);--da-surface-solid:#FFFFFF;--da-surface-subtle:#F7F8FA;--da-ink:#20232A;--da-muted:#69717D;--da-line:rgba(39,53,70,.09);--da-accent:#147D50;--da-accent-soft:rgba(20,125,80,.06);--da-glass-fill:rgba(255,255,255,.78);--da-glass-edge:rgba(255,255,255,.92);--da-modal-fill:rgba(255,255,255,.97);--da-focus-ring:rgba(20,125,80,.18);--da-focus-edge:rgba(20,125,80,.38);--da-pressed-fill:rgba(20,125,80,.045);--da-shadow-card:0 5px 18px rgba(29,43,60,.055), 0 1px 3px rgba(29,43,60,.035);--da-shadow-hero:0 10px 28px rgba(29,43,60,.075), 0 2px 5px rgba(29,43,60,.035);--da-shadow-float:0 16px 40px rgba(29,43,60,.14), 0 3px 10px rgba(29,43,60,.07);--da-shadow-nav:0 10px 30px rgba(29,43,60,.11);--da-shadow-composer:0 -8px 28px rgba(29,43,60,.055);--da-shadow-chat:0 3px 12px rgba(29,43,60,.045);--da-chart-grid:rgba(39,53,70,.10);--da-scrim:rgba(23,30,38,.28);--da-font-system:-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;--da-font-page-title:28px;--da-font-dashboard-value:clamp(42px, 12vw, 56px);--da-target-minimum:44px;--da-radius-control:12px;--da-radius-card:20px;--da-radius-panel:26px;--da-radius-pill:999px;--da-ease:cubic-bezier(.2,.8,.2,1);--da-fast:160ms;--da-normal:220ms;--da-slow:280ms;--da-blur-glass:22px;--da-glass-saturation:175%;--da-space-1:4px;--da-space-2:8px;--da-space-3:12px;--da-space-4:16px;--da-space-5:20px;--da-space-6:24px;--da-macro-carbs:#24805B;--da-macro-protein:#2874B7;--da-macro-fat:#9A6607;--da-macro-calories:#B25219}
-[data-theme=dark] {--da-canvas:#11151A;--da-canvas-glow-blue:rgba(51,79,120,.18);--da-canvas-glow-green:rgba(40,92,67,.14);--da-surface:rgba(31,37,44,.84);--da-surface-solid:#20262D;--da-surface-subtle:#293039;--da-ink:#F4F6F8;--da-muted:#AEB8C3;--da-line:rgba(255,255,255,.09);--da-accent:#64D6A0;--da-accent-soft:rgba(100,214,160,.10);--da-glass-fill:rgba(31,37,44,.84);--da-glass-edge:rgba(255,255,255,.12);--da-modal-fill:rgba(32,38,45,.97);--da-focus-ring:rgba(100,214,160,.22);--da-focus-edge:rgba(100,214,160,.44);--da-pressed-fill:rgba(100,214,160,.10);--da-shadow-card:0 5px 18px rgba(0,0,0,.18);--da-shadow-hero:0 10px 28px rgba(0,0,0,.22);--da-shadow-float:0 18px 42px rgba(0,0,0,.35);--da-shadow-nav:0 10px 30px rgba(0,0,0,.28);--da-shadow-composer:0 -8px 28px rgba(0,0,0,.20);--da-shadow-chat:0 3px 12px rgba(0,0,0,.18);--da-chart-grid:rgba(255,255,255,.12);--da-scrim:rgba(0,0,0,.48);--da-macro-carbs:#64D6A0;--da-macro-protein:#78B9FF;--da-macro-fat:#F2C467;--da-macro-calories:#FFAB63}
+<!DOCTYPE html><html  lang="zh-CN"><head><title data-rh="true"></title><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="DietAgent"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="format-detection" content="telephone=no"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/icons/icon-192.png"/><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/><title>DietAgent</title><style>:root {--da-canvas:#F3F5F7;--da-canvas-glow-blue:rgba(190,215,255,.44);--da-canvas-glow-green:rgba(162,229,203,.34);--da-surface:rgba(255,255,255,.70);--da-surface-solid:#FFFFFF;--da-surface-subtle:#F7F8FA;--da-ink:#20232A;--da-muted:#69717D;--da-line:rgba(39,53,70,.09);--da-accent:#147D50;--da-accent-soft:rgba(20,125,80,.06);--da-glass-fill:rgba(248,252,255,.50);--da-glass-edge:rgba(255,255,255,.88);--da-glass-sheen:linear-gradient(130deg,rgba(255,255,255,.64),rgba(255,255,255,.06) 42%,rgba(181,213,249,.13) 80%,rgba(255,255,255,.42));--da-glass-rim:inset 0 1px 1px rgba(255,255,255,.90), inset 0 -1px 2px rgba(60,92,124,.09);--da-modal-fill:rgba(250,252,255,.75);--da-focus-ring:rgba(20,125,80,.18);--da-focus-edge:rgba(20,125,80,.38);--da-pressed-fill:rgba(20,125,80,.045);--da-shadow-card:0 5px 18px rgba(29,43,60,.055), 0 1px 3px rgba(29,43,60,.035);--da-shadow-hero:0 10px 28px rgba(29,43,60,.075), 0 2px 5px rgba(29,43,60,.035);--da-shadow-float:0 16px 40px rgba(29,43,60,.14), 0 3px 10px rgba(29,43,60,.07);--da-shadow-nav:0 14px 36px rgba(29,43,60,.16);--da-shadow-composer:0 4px 18px rgba(29,43,60,.10);--da-shadow-chat:0 3px 12px rgba(29,43,60,.045);--da-chart-grid:rgba(39,53,70,.10);--da-scrim:rgba(23,30,38,.21);--da-font-system:-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;--da-font-page-title:28px;--da-font-dashboard-value:clamp(42px, 12vw, 56px);--da-target-minimum:44px;--da-radius-control:12px;--da-radius-card:20px;--da-radius-panel:26px;--da-radius-pill:999px;--da-ease:cubic-bezier(.2,.8,.2,1);--da-fast:160ms;--da-normal:220ms;--da-slow:280ms;--da-blur-glass:22px;--da-blur-compact:14px;--da-blur-overlay:10px;--da-glass-saturation:185%;--da-space-1:4px;--da-space-2:8px;--da-space-3:12px;--da-space-4:16px;--da-space-5:20px;--da-space-6:24px;--da-macro-carbs:#24805B;--da-macro-protein:#2874B7;--da-macro-fat:#9A6607;--da-macro-calories:#B25219}
+[data-theme=dark] {--da-canvas:#11151A;--da-canvas-glow-blue:rgba(51,79,120,.18);--da-canvas-glow-green:rgba(40,92,67,.14);--da-surface:rgba(31,37,44,.78);--da-surface-solid:#20262D;--da-surface-subtle:#293039;--da-ink:#F4F6F8;--da-muted:#AEB8C3;--da-line:rgba(255,255,255,.09);--da-accent:#64D6A0;--da-accent-soft:rgba(100,214,160,.10);--da-glass-fill:rgba(24,30,37,.72);--da-glass-edge:rgba(255,255,255,.18);--da-glass-sheen:linear-gradient(130deg,rgba(255,255,255,.12),transparent 46%,rgba(128,177,216,.06));--da-glass-rim:inset 0 1px 1px rgba(255,255,255,.14), inset 0 -1px 2px rgba(0,0,0,.16);--da-modal-fill:rgba(32,38,45,.82);--da-focus-ring:rgba(100,214,160,.22);--da-focus-edge:rgba(100,214,160,.44);--da-pressed-fill:rgba(100,214,160,.10);--da-shadow-card:0 5px 18px rgba(0,0,0,.18);--da-shadow-hero:0 10px 28px rgba(0,0,0,.22);--da-shadow-float:0 18px 42px rgba(0,0,0,.35);--da-shadow-nav:0 14px 36px rgba(0,0,0,.36);--da-shadow-composer:0 -8px 28px rgba(0,0,0,.20);--da-shadow-chat:0 3px 12px rgba(0,0,0,.18);--da-chart-grid:rgba(255,255,255,.12);--da-scrim:rgba(0,0,0,.48);--da-macro-carbs:#64D6A0;--da-macro-protein:#78B9FF;--da-macro-fat:#F2C467;--da-macro-calories:#FFAB63}
+
+  #root [data-tab-focus] {
+    --da-dock-gap: var(--da-space-2);
+    --da-dock-bottom: calc(var(--da-nav-space) + var(--da-dock-gap));
+    --da-scroll-end: var(--da-nav-space);
+  }
+  #root [data-da-screen=home] { --da-dock-height: 64px; }
+  #root [data-da-screen=health] { --da-dock-height: 96px; }
+  :root.da-keyboard-open #root [data-tab-focus] { --da-nav-space: 0px; }
+  #root [data-tab-scroll=composer] {
+    --da-scroll-end: calc(var(--da-dock-bottom) + var(--da-dock-height));
+    margin-bottom: calc(0px - var(--da-scroll-end));
+  }
+  #root [data-tab-scroll] { scroll-padding-bottom: var(--da-scroll-end); }
+  #root [data-tab-scroll] > div:first-child {
+    padding-bottom: calc(var(--da-scroll-end) + var(--da-space-5)) !important;
+  }
+
+  #root :is([data-tab-glass], [data-date-control], [data-quick-composer], [data-chat-composer]) {
+    --da-frost: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass));
+    background: var(--da-glass-sheen), var(--da-glass-fill) !important;
+    border: 1px solid var(--da-glass-edge) !important;
+    border-radius: var(--da-radius-panel) !important;
+    box-shadow: var(--da-glass-rim), var(--da-shadow-nav) !important;
+    -webkit-backdrop-filter: var(--da-frost);
+    backdrop-filter: var(--da-frost);
+  }
+  /* Keep React Navigation's absolute-fill background independent of the tab buttons. */
+  #root [data-tab-glass] { position: absolute; inset: 0; pointer-events: none; }
+  #root [data-date-control] {
+    --da-frost: saturate(var(--da-glass-saturation)) blur(var(--da-blur-compact));
+    border-radius: var(--da-radius-pill) !important;
+    box-shadow: var(--da-glass-rim), var(--da-shadow-card) !important;
+  }
+  #root :is([data-quick-composer], [data-chat-composer]) {
+    min-height: var(--da-dock-height);
+    margin-inline: var(--da-space-3);
+    margin-bottom: var(--da-dock-bottom);
+    box-shadow: var(--da-glass-rim), var(--da-shadow-composer) !important;
+  }
+  #root [data-quick-composer] { padding: var(--da-space-2) !important; }
+  #root [data-composer-input=food] {
+    min-height: var(--da-target-minimum);
+    background: var(--da-surface) !important;
+    border-color: var(--da-line) !important;
+    border-radius: var(--da-radius-card) !important;
+  }
+  #root [data-composer-input=chat] {
+    background: transparent !important;
+    padding: var(--da-space-1) var(--da-space-3) var(--da-space-3) !important;
+  }
+  #root [data-composer-input=chat] textarea { background: var(--da-surface) !important; }
+  @media (min-width: 760px) {
+    #root [data-da-screen] { width: min(100%, 760px); align-self: center; }
+    #root div:has(> [role=tablist]) { width: 720px; margin-inline: auto !important; }
+    #root :is([data-quick-composer], [data-chat-composer]) { margin-inline: var(--da-space-5); }
+  }
+
+  /* Blur the page once, outside the moving panel. No full-screen backdrop under a second filter. */
+  #root [data-ui-scrim] { background-color: var(--da-scrim) !important; }
+  #root :is([data-ui-surface=sheet], [data-ui-surface=dialog]) {
+    background: var(--da-glass-sheen), var(--da-modal-fill) !important;
+    border: 1px solid var(--da-glass-edge) !important;
+    border-radius: var(--da-radius-panel) !important;
+    box-shadow: var(--da-glass-rim), var(--da-shadow-float) !important;
+  }
+  #root [data-ui-surface=sheet] {
+    border-bottom: 0 !important;
+    border-radius: var(--da-radius-panel) var(--da-radius-panel) 0 0 !important;
+  }
+  #root:has([data-ui-scrim]) [data-page-stack] {
+    filter: saturate(125%) blur(var(--da-blur-overlay));
+  }
+  #root:has([data-ui-scrim]) [data-page-stack] :is([data-tab-glass], [data-date-control], [data-quick-composer], [data-chat-composer]) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* A confirmation over an open form needs an opaque reading surface. */
+  #root div:has(> [data-ui-scrim]) ~ div > :is([data-ui-surface=sheet], [data-ui-surface=dialog]) { background: var(--da-surface-solid) !important; }
+  @supports not selector(:has(*)) {
+    #root :is([data-ui-surface=sheet], [data-ui-surface=dialog]) { background: var(--da-surface-solid) !important; }
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    #root :is([data-tab-glass], [data-date-control], [data-quick-composer], [data-chat-composer]) {
+      background: var(--da-surface-solid) !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #root:has([data-ui-scrim]) [data-page-stack] { filter: none; }
+    #root :is([data-tab-glass], [data-date-control], [data-quick-composer], [data-chat-composer], [data-ui-surface=sheet], [data-ui-surface=dialog]) {
+      background: var(--da-surface-solid) !important;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
 :root { color-scheme: light; -webkit-text-size-adjust: 100%; --da-viewport-height: 100dvh; --da-viewport-top: 0px; --da-header-top: var(--da-space-3); --da-header-bottom: var(--da-space-2); }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body { position: fixed; inset: 0; background: radial-gradient(110% 65% at 100% 0%, var(--da-canvas-glow-blue), transparent 72%), radial-gradient(90% 55% at 0% 100%, var(--da-canvas-glow-green), transparent 75%), var(--da-canvas); -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; font-family: var(--da-font-system); color: var(--da-ink); }
@@ -35,7 +131,6 @@ input, textarea { min-width: 0; font-size: max(16px, 1em) !important; -webkit-us
 #root [data-settings-group] > [data-ui-surface=settings] > [data-settings-row]:active { background-color: var(--da-pressed-fill) !important; }
 #root [data-page-header] { padding-block: var(--da-header-top) var(--da-header-bottom); min-height: 60px; }
 #root [data-page-title] { font-size: var(--da-font-page-title) !important; line-height: 1.18 !important; letter-spacing: -.65px; font-weight: 680 !important; color: var(--da-ink) !important; }
-#root [data-date-control] { border: 1px solid var(--da-glass-edge) !important; background: var(--da-glass-fill) !important; box-shadow: var(--da-shadow-card); -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-space-2)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-space-2)); }
 #root [data-date-control] [data-interactive] { border-radius: var(--da-radius-pill); }
 #root [data-interactive] { transition: transform var(--da-fast) var(--da-ease), opacity var(--da-fast) ease, background-color var(--da-fast) ease, box-shadow var(--da-fast) ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #root [data-interactive]:active { transform: scale(.975); opacity: .88; }
@@ -67,19 +162,12 @@ input, textarea { min-width: 0; font-size: max(16px, 1em) !important; -webkit-us
 #root [data-chart-grid] { position: absolute; inset: 0 0 var(--da-space-5); pointer-events: none; background: repeating-linear-gradient(to top, var(--da-chart-grid) 0 1px, transparent 1px 25%); }
 #root [data-chart-day] { border-radius: var(--da-radius-control); }
 #root [data-chart-day=selected] { background: var(--da-accent-soft); }
-#root [data-quick-composer] { background: var(--da-surface) !important; border: 1px solid var(--da-glass-edge) !important; border-top-color: var(--da-line) !important; border-radius: var(--da-radius-panel) var(--da-radius-panel) 0 0 !important; box-shadow: var(--da-shadow-composer) !important; padding-top: var(--da-space-3) !important; -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); }
-#root [data-da-screen=health] [data-chat-composer] { background: var(--da-surface) !important; border-top: 1px solid var(--da-glass-edge) !important; box-shadow: var(--da-shadow-composer); -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); }
 #root [data-chat-bubble=assistant] { background: var(--da-surface-solid) !important; border: 1px solid var(--da-line); border-radius: 18px 18px 18px 7px !important; box-shadow: var(--da-shadow-chat); }
 #root [data-chat-bubble=user] { border-radius: 18px 18px 7px 18px !important; }
 #root input:not([type=checkbox]):not([type=radio]), #root textarea, #root select { border-radius: var(--da-radius-control) !important; }
 #root input:focus-visible, #root textarea:focus-visible, #root select:focus-visible { outline: 3px solid var(--da-focus-ring) !important; outline-offset: 1px !important; border-color: var(--da-focus-edge) !important; }
-#root [data-ui-surface=sheet] { background: var(--da-modal-fill) !important; border: 1px solid var(--da-glass-edge) !important; border-bottom: 0 !important; border-radius: var(--da-radius-panel) var(--da-radius-panel) 0 0 !important; box-shadow: var(--da-shadow-float) !important; -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); }
-#root [data-ui-surface=dialog] { background: var(--da-modal-fill) !important; border: 1px solid var(--da-glass-edge) !important; border-radius: var(--da-radius-panel) !important; box-shadow: var(--da-shadow-float) !important; -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); }
 #root [data-da-screen] [data-section-title] { letter-spacing: -.2px; }
 #root [role=tab] { border-radius: 18px; min-height: 48px; }
-#root [data-tab-glass] { border: 1px solid var(--da-glass-edge); border-radius: var(--da-radius-panel); background-color: var(--da-glass-fill); box-shadow: var(--da-shadow-nav), inset 0 1px 0 var(--da-glass-edge); -webkit-backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); backdrop-filter: saturate(var(--da-glass-saturation)) blur(var(--da-blur-glass)); }
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { #root [data-tab-glass], #root [data-date-control], #root [data-quick-composer], #root [data-chat-composer], #root [data-ui-surface=sheet], #root [data-ui-surface=dialog] { background-color: var(--da-surface-solid) !important; } }
-@media (min-width: 760px) { #root [data-da-screen] { width: min(100%, 760px); align-self: center; } #root div:has(> [role=tablist]) { width: min(calc(100% - 40px), 720px); align-self: center; } }
 [data-theme=dark] { color-scheme: dark; }
 :root:not(.da-keyboard-open) [data-keyboard-done], :root.da-keyboard-open [data-recipe-actions], :root.da-keyboard-open [data-recipe-footer] { display: none !important; }
 :root.da-keyboard-open [data-large-sheet] { height: 98% !important; padding-bottom: 0 !important; }
@@ -534,5 +622,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
             window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
           }
           navigator.storage?.persist?.().catch(console.warn);
-        </script><script src="/_expo/static/js/web/entry-7a449725fd9124dcd114f70a099dd2d8.js" defer></script>
+        </script><script src="/_expo/static/js/web/entry-d2c9468fe7e4c3b77368eb33a7d3a6b6.js" defer></script>
 </body></html>
