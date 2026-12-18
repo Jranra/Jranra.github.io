@@ -279,15 +279,17 @@ input, textarea { min-width: 0; font-size: max(16px, 1em) !important; scroll-mar
     outline: 2px solid var(--da-nav-selected);
     outline-offset: -2px;
   }
-  #root [data-dock-phase=press] [data-dock-tab]:active {
-    background: var(--da-pressed-fill);
+  #root [data-dock-tab] > span:first-child {
+    transition: transform var(--da-press) var(--da-ease-release);
   }
-  #root [data-dock-phase=press] [data-dock-tab]:active > span { transform: scale(.97); }
+  #root [data-dock] [data-dock-preview] { color: var(--da-nav-selected); }
+  #root [data-dock-preview] > span:first-child { transform: scale(1.055); }
 
   /* Only the stationary base blurs the page. The lens bends the live tab
      row, so no second backdrop blur or animated filter radius is needed. */
   #root [data-dock-slider] {
-    inset: var(--da-nav-inset) auto var(--da-nav-inset) 0;
+    inset: 1px auto 1px 0;
+    border-radius: var(--da-radius-pill);
     width: 0;
     border: 1px solid var(--da-lens-rim);
     background: var(--da-glass-sheen), var(--da-lens-fill);
@@ -314,7 +316,7 @@ input, textarea { min-width: 0; font-size: max(16px, 1em) !important; scroll-mar
   @media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce),
          (prefers-contrast: more), (forced-colors: active) {
     #root [data-dock] { --da-lens-filter: none !important; }
-    #root [data-dock-phase=press] [data-dock-tab]:active > span { transform: none; }
+    #root [data-dock-preview] > span:first-child { transform: none; }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
     #root [data-dock] [data-tab-glass] {
@@ -791,5 +793,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
             window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
           }
           navigator.storage?.persist?.().catch(console.warn);
-        </script><script src="/_expo/static/js/web/entry-89c46af03efe4c2e32b80dc948487454.js" defer></script>
+        </script><script src="/_expo/static/js/web/entry-3e52d08090f1d207459a0f3abb46f7e6.js" defer></script>
 </body></html>
