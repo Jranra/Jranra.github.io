@@ -102,7 +102,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-
 body { position: fixed; inset: 0; background: radial-gradient(110% 65% at 100% 0%, var(--da-canvas-glow-blue), transparent 72%), radial-gradient(90% 55% at 0% 100%, var(--da-canvas-glow-green), transparent 75%), var(--da-canvas); -webkit-tap-highlight-color: transparent; font-family: var(--da-font-system); color: var(--da-ink); }
 #root { position: fixed; inset-inline: 0; top: var(--da-viewport-top); width: 100%; height: var(--da-viewport-height); min-height: 0; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; background: transparent; }
 input, textarea, button, select { font: inherit; }
-input, textarea { min-width: 0; font-size: max(16px, 1em) !important; -webkit-user-select: text; user-select: text; scroll-margin-block: 12px; }
+input, textarea { min-width: 0; font-size: max(16px, 1em) !important; scroll-margin-block: 12px; }
 
   [data-motion] { animation-timing-function: var(--da-ease-enter); animation-fill-mode: both; }
   [data-motion=enter] { animation-name: da-rise; }
@@ -132,10 +132,33 @@ input, textarea { min-width: 0; font-size: max(16px, 1em) !important; -webkit-us
   }
 
 * { box-sizing: border-box; }
-#root :is(button, a[href], [role=button], [role=tab], [data-interactive], [data-exercise-category], [data-ui-button], [data-toolbar-action], [data-drag-handle], [data-gesture-area]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#root :is([role=button], [role=tab], [data-interactive], [data-exercise-category], [data-ui-button], [data-toolbar-action], [data-drag-handle], [data-gesture-area]) *:not(input):not(textarea):not(select):not([contenteditable]):not([data-selectable=true]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#root :is([contenteditable], [data-selectable=true]), #root :is([contenteditable], [data-selectable=true]) * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default; }
-#root input, #root textarea, #root select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+
+  [data-selectable=true], [data-selectable=true] * {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+  :where(
+  button, a[href], [tabindex="0"], nav, [role=navigation], [role=toolbar], [role=tablist],
+  [role=button], [role=tab], [role=link], [role=switch], [role=checkbox], [role=radio],
+  [data-interactive], [data-ui-button], [data-toolbar-action], [data-dock], [data-date-control],
+  [data-drag-handle], [data-gesture-area], [data-da-screen=library], [data-exercise-category], [data-exercise-card]
+), :where(
+  button, a[href], [tabindex="0"], nav, [role=navigation], [role=toolbar], [role=tablist],
+  [role=button], [role=tab], [role=link], [role=switch], [role=checkbox], [role=radio],
+  [data-interactive], [data-ui-button], [data-toolbar-action], [data-dock], [data-date-control],
+  [data-drag-handle], [data-gesture-area], [data-da-screen=library], [data-exercise-category], [data-exercise-card]
+) * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  :is(input, textarea, select, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i]), :is(input, textarea, select, [contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i]) * {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+
 #root [data-gesture-area=horizontal] { touch-action: pan-y; }
 #root [data-gesture-area=zoom] { touch-action: pan-x pan-y; }
 [role=tab] { transition: background-color var(--da-normal) var(--da-ease), color var(--da-fast) ease-out, transform var(--da-press) var(--da-ease-release), opacity var(--da-press) ease-out; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
@@ -768,5 +791,5 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
             window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
           }
           navigator.storage?.persist?.().catch(console.warn);
-        </script><script src="/_expo/static/js/web/entry-710b6053674f97d2fa9a4edd2f8bec76.js" defer></script>
+        </script><script src="/_expo/static/js/web/entry-89c46af03efe4c2e32b80dc948487454.js" defer></script>
 </body></html>
