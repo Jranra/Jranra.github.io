@@ -788,7 +788,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 @keyframes r-1pzkwqh{0%{transform:translateY(100%);}100%{transform:translateY(0%);}}
 @keyframes r-imtty0{0%{opacity:0;}100%{opacity:1;}}
 @keyframes r-q67da2{0%{transform:translateX(-100%);}100%{transform:translateX(400%);}}
-@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script><meta name="dietagent-build" content="093b8c50a69bfd53b6c5"></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"><!--$--><div class="css-g5y9jx r-3zgrq3 r-13awgt0"><div class="css-g5y9jx r-1awozwy r-3zgrq3 r-13awgt0 r-1777fci"><div role="progressbar" aria-valuemax="1" aria-valuemin="0" class="css-g5y9jx r-1awozwy r-1777fci"><div class="css-g5y9jx r-1r8g8re r-1acpoxo r-17bb2tj r-1muvv40 r-1yef0xd r-1ldzwu0"><svg height="100%" viewBox="0 0 32 32" width="100%"><circle cx="16" cy="16" fill="none" r="14" stroke-width="4" style="stroke:#147D50;opacity:0.2"></circle><circle cx="16" cy="16" fill="none" r="14" stroke-width="4" style="stroke:#147D50;stroke-dasharray:80;stroke-dashoffset:60"></circle></svg></div></div></div></div><!--/$--></div></div><script>
+@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script><meta name="dietagent-build" content="bdf6256db4b1602740d3"></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"><!--$--><div class="css-g5y9jx r-3zgrq3 r-13awgt0"><div class="css-g5y9jx r-1awozwy r-3zgrq3 r-13awgt0 r-1777fci"><div role="progressbar" aria-valuemax="1" aria-valuemin="0" class="css-g5y9jx r-1awozwy r-1777fci"><div class="css-g5y9jx r-1r8g8re r-1acpoxo r-17bb2tj r-1muvv40 r-1yef0xd r-1ldzwu0"><svg height="100%" viewBox="0 0 32 32" width="100%"><circle cx="16" cy="16" fill="none" r="14" stroke-width="4" style="stroke:#147D50;opacity:0.2"></circle><circle cx="16" cy="16" fill="none" r="14" stroke-width="4" style="stroke:#147D50;stroke-dasharray:80;stroke-dashoffset:60"></circle></svg></div></div></div></div><!--/$--></div></div><script>
           // Inlined before the deferred Expo entry so recovery works even when it cannot boot.
 (() => {
   const build = document.querySelector('meta[name="dietagent-build"]').content;
@@ -910,7 +910,11 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
       } else retry();
     } catch { if (!flush) retry(); }
   }
-  const startup = setTimeout(recover, 20000);
+  // Let a slow initial script download finish before timing application startup.
+  let startup;
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!flush) startup = setTimeout(recover, 20000);
+  }, { once: true });
   window.addEventListener('error', event => {
     if (event.target instanceof HTMLScriptElement && event.target.src.includes('/_expo/')) recover();
   }, true);
@@ -986,14 +990,16 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
   window.addEventListener('dietagent:check', () => check(true));
   sw?.addEventListener('controllerchange', boot);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') check();
+    if (document.visibilityState === 'visible' && (sw?.controller || document.readyState === 'complete')) check();
   });
   window.addEventListener('pageshow', () => check());
   window.addEventListener('online', () => {
     if (performance.now() - lastCheck >= 15000) lastCheck = -Infinity;
     check();
   });
-  check();
+  // On first visit avoid competing with Expo and SQLite for bandwidth.
+  if (sw?.controller) check();
+  else window.addEventListener('load', () => check(), { once: true });
 })();
           navigator.storage?.persist?.().catch(console.warn);
         </script><script src="/_expo/static/js/web/entry-6160affacaa6c20efe68c3b3e37dc711.js" integrity="sha256-3DLyDpI4SVGpOCp88goBSqpDVjPO2FYCj0HlJfdAKpQ=" defer></script>

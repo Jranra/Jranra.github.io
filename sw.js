@@ -1,6 +1,6 @@
 // Built from one Expo export by scripts/precache-web.cjs. No business data here.
-const VERSION = '093b8c50a69bfd53b6c5';
-const MANIFEST_HASH = 'dTlsTwFQ72tiT9/LRcQKVgCNEzsKjFweTybXN7oEWrs=';
+const VERSION = 'bdf6256db4b1602740d3';
+const MANIFEST_HASH = 'aY4NkBckqLUC6X95I/b1O2hbfSAldHwOPiruo4vH8jw=';
 const PREFIX = 'dietagent-shell-';
 const SHELL = /^dietagent-shell-(?:[a-f0-9]{16}|[a-f0-9]{20})$/;
 const META = 'dietagent-pwa-meta-v1';
@@ -23,12 +23,21 @@ async function verify(response, expected, path) {
   return response;
 }
 
-async function download(path, expected, timeout = 30000) {
+async function download(path, expected, timeout = 240000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const response = await fetch(path, { cache: 'no-store', signal: controller.signal, redirect: 'error' });
-    return await verify(response, expected, path);
+    // A cold start may already have fetched the large entry. Still verify every byte.
+    const request = cache => fetch(path, { cache, signal: controller.signal, redirect: 'error' });
+    if (immutable.test(path)) {
+      const response = await request('default');
+      try { return await verify(response, expected, path); }
+      catch {
+        // A transient CDN miss or stale HTTP cache entry must not poison retries.
+        return await verify(await request('reload'), expected, path);
+      }
+    }
+    return await verify(await request('no-store'), expected, path);
   } finally {
     clearTimeout(timer);
   }
@@ -50,6 +59,9 @@ async function prepare(cache, installing, repair = false) {
   const { files, entry } = manifest;
   if (manifest.version !== VERSION || !files['/'] || !files[entry] || !files['/manifest.webmanifest'] ||
       !Object.keys(files).some(p => p.endsWith('.wasm'))) throw Error('Incomplete manifest');
+  // Many Expo route documents are identical. Verify the root independently,
+  // then reuse its bytes only for routes with exactly the same pinned digest.
+  const root = installing ? await load('/', files['/']) : null;
   const queue = Object.entries(files);
   // Limit concurrent downloads on mobile. Let in-flight puts finish before cleanup.
   let failure;
@@ -57,7 +69,9 @@ async function prepare(cache, installing, repair = false) {
     while (!failure && queue.length) {
       const [path, hash] = queue.pop();
       try {
-        const result = await load(path, hash);
+        const sameRoot = root && hash === files['/'] && (path === '/' || path.endsWith('.html'));
+        const result = sameRoot ? root.clone() : await load(path, hash);
+        if (sameRoot && path !== '/') await cache.put(path, result.clone());
         if (path === '/' || path.endsWith('.html')) {
           const html = await result.text();
           if (!html.includes('name="dietagent-build" content="' + VERSION + '"') ||
@@ -81,6 +95,7 @@ self.addEventListener('install', event => {
     } catch (error) {
       // A re-published version may also be the last working release.
       if (!existing) await caches.delete(name);
+      console.warn('DietAgent installation failed', error);
       throw error;
     }
   })());
