@@ -788,10 +788,213 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration,input::-web
 @keyframes r-1pzkwqh{0%{transform:translateY(100%);}100%{transform:translateY(0%);}}
 @keyframes r-imtty0{0%{opacity:0;}100%{opacity:1;}}
 @keyframes r-q67da2{0%{transform:translateX(-100%);}100%{transform:translateX(400%);}}
-@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script>
-          if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
-          }
+@keyframes r-t2lo5v{0%{opacity:1;}100%{opacity:0;}}</style><link rel="icon" href="/favicon.ico"/><script type="module">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script><meta name="dietagent-build" content="093b8c50a69bfd53b6c5"></head><body><div id="root"><div class="css-g5y9jx r-13awgt0"></div></div><script>
+          // Inlined before the deferred Expo entry so recovery works even when it cannot boot.
+(() => {
+  const build = document.querySelector('meta[name="dietagent-build"]').content;
+  const sw = navigator.serviceWorker;
+  let registration, flush, lastCheck = -Infinity, checking, busy = false, reloading = false;
+  let offered, dismissed, hideTimer, manual = false, recovering = false;
+  const bar = document.createElement('aside');
+  bar.id = 'dietagent-update';
+  bar.hidden = true;
+  bar.setAttribute('aria-live', 'polite');
+  bar.innerHTML = '<span></span><button type="button"></button><button type="button" aria-label="关闭提示">×</button>';
+  const [label, action, close] = bar.children;
+  const style = document.createElement('style');
+  style.textContent = `
+    #dietagent-update:not([hidden]) {
+      position: fixed; z-index: 10000; top: calc(env(safe-area-inset-top, 0px) + var(--da-space-2));
+      inset-inline: var(--da-space-2); max-width: 28rem; margin: auto;
+      display: flex; gap: var(--da-space-1); align-items: center; padding: var(--da-space-1);
+      padding-inline-start: var(--da-space-4); border-radius: var(--da-radius-card);
+      border: 1px solid var(--da-glass-edge); box-shadow: var(--da-shadow-float);
+      background: var(--da-surface-solid); color: var(--da-ink); font: 500 .875rem/1.45 var(--da-font-system);
+    }
+    #dietagent-update span { flex: 1; }
+    #dietagent-update button {
+      border: none; min-height: var(--da-target-minimum); min-width: var(--da-target-minimum);
+      cursor: pointer; color: var(--da-muted); background: transparent; border-radius: var(--da-radius-pill);
+      padding-inline: var(--da-space-2); white-space: nowrap; font-size: 1.25rem;
+    }
+    #dietagent-update button:first-of-type {
+      color: var(--da-accent); background: var(--da-accent-soft); font: inherit; font-weight: 650;
+      padding-inline: var(--da-space-3);
+    }
+    #dietagent-update button:active { background: var(--da-pressed-fill); }
+  `;
+  document.head.append(style);
+  document.body.append(bar);
+
+  function show(text, button, callback, transient = false) {
+    clearTimeout(hideTimer);
+    label.textContent = text;
+    action.hidden = !button;
+    action.textContent = button || '';
+    action.onclick = callback;
+    close.hidden = busy;
+    bar.hidden = false;
+    if (transient) hideTimer = setTimeout(() => { bar.hidden = true; }, 4500);
+  }
+  close.onclick = () => {
+    dismissed = offered;
+    manual = false;
+    bar.hidden = true;
+  };
+
+  function send(worker, type, version = build) {
+    return new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => {
+        channel.port1.close();
+        reject(Error('Worker timeout'));
+      }, 15000);
+      channel.port1.onmessage = ({ data }) => {
+        clearTimeout(timer);
+        channel.port1.close();
+        if (data.error) reject(Error(data.error));
+        else resolve(data);
+      };
+      worker.postMessage({ type, version }, [channel.port2]);
+    });
+  }
+
+  function changeController(worker, version) {
+    return new Promise((resolve, reject) => {
+      const finish = error => {
+        clearTimeout(timer);
+        sw.removeEventListener('controllerchange', changed);
+        if (error) reject(error);
+        else resolve();
+      };
+      const changed = () => { if (sw.controller === worker) finish(); };
+      const timer = setTimeout(() => finish(Error('Activation timeout')), 20000);
+      sw.addEventListener('controllerchange', changed);
+      if (sw.controller === worker) changed();
+      else send(worker, 'ACTIVATE', version).catch(finish);
+    });
+  }
+
+  async function apply(worker, version, recovery = false) {
+    if (busy || reloading) return;
+    busy = true;
+    show(recovery ? '正在恢复…' : '正在更新…');
+    try {
+      if (!recovery) {
+        await flush();
+        if (sw.controller !== worker) await changeController(worker, version);
+      }
+      if (sw.controller !== worker) throw Error('Controller changed');
+      await send(worker, recovery ? 'RECOVER' : 'USE', version);
+      if (!recovery) await flush();
+      reloading = true;
+      location.reload();
+    } catch (error) {
+      busy = false;
+      console.warn(error);
+      show('暂时无法切换，请稍后重试', '重试', () => recovery ? recover() : check(true));
+    }
+  }
+
+  async function recover() {
+    if (flush || busy) return;
+    recovering = true;
+    const retry = () => show('启动时间较长', '重新加载', () => location.reload());
+    if (!sw?.controller) return retry();
+    try {
+      const worker = sw.controller;
+      const status = await send(worker, 'STATUS');
+      if (flush) return;
+      if (status.fallback && status.selected === build) {
+        show('启动遇到问题', '恢复上一版', () => apply(worker, build, true));
+      } else retry();
+    } catch { if (!flush) retry(); }
+  }
+  const startup = setTimeout(recover, 20000);
+  window.addEventListener('error', event => {
+    if (event.target instanceof HTMLScriptElement && event.target.src.includes('/_expo/')) recover();
+  }, true);
+
+  async function inspect() {
+    if (!registration || !flush || busy) return;
+    const worker = registration.waiting || sw.controller;
+    if (!worker || worker.state === 'redundant') return;
+    const { version, failed } = await send(worker, 'STATUS');
+    if (busy || worker !== (registration.waiting || sw.controller)) return;
+    if (version !== build) {
+      if (!manual && (failed === version || dismissed === version || (offered === version && !bar.hidden))) return;
+      offered = version;
+      show('发现新版本', '立即更新', () => apply(worker, version));
+    } else if (manual && !registration.installing && !checking) {
+      show('已是最新版本', null, null, true);
+    } else return;
+    manual = false;
+  }
+  function failed(error) {
+    console.warn(error);
+    if (manual && !busy) show('检查失败，请稍后重试', null, null, true);
+    manual = false;
+  }
+  function watch() {
+    const worker = registration.installing;
+    if (!worker) return;
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed' || worker.state === 'activated') inspect().catch(failed);
+      if (worker.state === 'redundant') failed(Error('Installation failed'));
+    });
+  }
+
+  async function check(force = false) {
+    if (busy || recovering) return;
+    if (force) {
+      manual = true;
+      show('正在检查更新…');
+    }
+    if (checking) return;
+    if (!sw) return failed(Error('Service worker unavailable'));
+    const now = performance.now();
+    if (!force && registration && now - lastCheck < 5 * 60 * 1000) {
+      return inspect().catch(failed);
+    }
+    lastCheck = now;
+    checking = true;
+    try {
+      if (!registration) {
+        registration = await sw.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+        registration.addEventListener('updatefound', watch);
+        watch();
+      }
+      if (!registration.installing && (!registration.waiting || !force)) await registration.update();
+    } catch (error) { failed(error); }
+    finally {
+      checking = false;
+      inspect().catch(failed);
+    }
+  }
+
+  const boot = () => {
+    if (flush && sw?.controller) send(sw.controller, 'BOOT').catch(console.warn);
+    inspect().catch(failed);
+  };
+  window.addEventListener('dietagent:ready', event => {
+    clearTimeout(startup);
+    if (recovering) bar.hidden = true;
+    recovering = false;
+    flush = event.detail;
+    boot();
+  });
+  window.addEventListener('dietagent:check', () => check(true));
+  sw?.addEventListener('controllerchange', boot);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') check();
+  });
+  window.addEventListener('pageshow', () => check());
+  window.addEventListener('online', () => {
+    if (performance.now() - lastCheck >= 15000) lastCheck = -Infinity;
+    check();
+  });
+  check();
+})();
           navigator.storage?.persist?.().catch(console.warn);
-        </script><script src="/_expo/static/js/web/entry-59c3f78bc4f14a0d800ad2409566f2ae.js" defer></script>
+        </script><script src="/_expo/static/js/web/entry-6160affacaa6c20efe68c3b3e37dc711.js" integrity="sha256-3DLyDpI4SVGpOCp88goBSqpDVjPO2FYCj0HlJfdAKpQ=" defer></script>
 </body></html>

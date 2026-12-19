@@ -1,48 +1,231 @@
-// The production build injects the exact exported JS, WASM, font and image URLs.
+// Built from one Expo export by scripts/precache-web.cjs. No business data here.
+const VERSION = '093b8c50a69bfd53b6c5';
+const MANIFEST_HASH = 'dTlsTwFQ72tiT9/LRcQKVgCNEzsKjFweTybXN7oEWrs=';
 const PREFIX = 'dietagent-shell-';
-const VERSION = 'a616dcf04dbca7ed';
-const FILES = ["/_expo/static/js/web/entry-59c3f78bc4f14a0d800ad2409566f2ae.js","/assets/assets/images/splash-peach-bun.88fe579541d50a788e1dc2a7402b1b36.png","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/AntDesign.3f78af31cca60105799838a1a7a59fbd.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Entypo.31b5ffea3daddc69dd01a1f3d6cf63c5.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/EvilIcons.140c53a7643ea949007aa9a282153849.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Feather.ca4b48e04dc1ce10bfbddb262c8b835f.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome.b06871f281fee6b241d60582ae9369b9.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Brands.3b89dd103490708d19a95adcae52210e.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Regular.1f77739ca9ff2188b539c36f30ffa2be.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome5_Solid.605ed7926cf39a2ad5ec2d1f9d391d3d.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Brands.56c8d80832e37783f12c05db7c8849e2.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Regular.370dd5af19f8364907b6e2c41f45dbbf.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/FontAwesome6_Solid.adec7d6f310bc577f05e8fe06a5daccf.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Fontisto.b49ae8ab2dbccb02c4d11caaacf09eab.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Foundation.e20945d7c929279ef7a6f1db184a4470.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.6e435534bd35da5fef04168860a9b8fa.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialIcons.4e85bc9ebe07e0340c9c4fc2f6c38908.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Octicons.871378c6eab492a3e689a9385dc45a12.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/SimpleLineIcons.d2285965fe34b05465047401b8595dd0.ttf","/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Zocial.1681f34aaca71b8dfb70756bca331eb2.ttf","/assets/node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png","/assets/node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png","/assets/node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png","/assets/node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png","/assets/node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png","/assets/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png","/assets/node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png","/assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png","/assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png","/assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png","/assets/node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png","/assets/node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png","/assets/node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png","/assets/node_modules/sql.js/dist/sql-wasm-browser.bf9ecceabd179c8b7a083cfb1ece1dd2.wasm","/favicon.ico","/icons/icon-192.png","/icons/icon-512.png","/","/manifest.webmanifest"];
-const CACHE = PREFIX + VERSION;
+const SHELL = /^dietagent-shell-(?:[a-f0-9]{16}|[a-f0-9]{20})$/;
+const META = 'dietagent-pwa-meta-v1';
+const STATE = '/__dietagent/selected';
+const manifestURL = version => '/precache-' + version + '.json';
+const immutable = /[.-][a-f\d]{16,64}(?:@\d+x)?\.[a-z\d]+$/i;
+
+async function verify(response, expected, path) {
+  if (response?.status !== 200 || response.redirected) throw Error('Unavailable: ' + path);
+  const bytes = await response.clone().arrayBuffer();
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== expected) throw Error('Mixed build: ' + path);
+  const type = response.headers.get('content-type') || '';
+  if ((path.endsWith('.js') && !/javascript/.test(type)) ||
+      (path.endsWith('.wasm') && !type.includes('application/wasm')) ||
+      (path.endsWith('.css') && !type.includes('text/css')) ||
+      ((path === '/' || path.endsWith('.html')) && !type.includes('text/html'))) {
+    throw Error('Incorrect media type: ' + path);
+  }
+  return response;
+}
+
+async function download(path, expected, timeout = 30000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(path, { cache: 'no-store', signal: controller.signal, redirect: 'error' });
+    return await verify(response, expected, path);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// The manifest itself is pinned to this worker. Never trust a partial list,
+// even when every file that survived truncation happens to be available.
+async function prepare(cache, installing, repair = false) {
+  async function load(path, hash) {
+    if (!installing) {
+      try { return await verify(await cache.match(path), hash, path); }
+      catch (error) { if (!repair) throw error; }
+    }
+    const result = await download(path, hash);
+    await cache.put(path, result.clone());
+    return result;
+  }
+  const manifest = await (await load(manifestURL(VERSION), MANIFEST_HASH)).json();
+  const { files, entry } = manifest;
+  if (manifest.version !== VERSION || !files['/'] || !files[entry] || !files['/manifest.webmanifest'] ||
+      !Object.keys(files).some(p => p.endsWith('.wasm'))) throw Error('Incomplete manifest');
+  const queue = Object.entries(files);
+  // Limit concurrent downloads on mobile. Let in-flight puts finish before cleanup.
+  let failure;
+  async function run() {
+    while (!failure && queue.length) {
+      const [path, hash] = queue.pop();
+      try {
+        const result = await load(path, hash);
+        if (path === '/' || path.endsWith('.html')) {
+          const html = await result.text();
+          if (!html.includes('name="dietagent-build" content="' + VERSION + '"') ||
+              !html.includes('src="' + entry + '" integrity="sha256-' + files[entry] + '"')) {
+            throw Error('Wrong entry: ' + path);
+          }
+        }
+      } catch (error) { failure = error; }
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, run));
+  if (failure) throw failure;
+}
 
 self.addEventListener('install', event => {
-  if (!FILES.length) return;
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await cache.addAll(FILES.map(url => new Request(url, { cache: 'reload' })));
-    // Pages can serve the previous HTML while the new worker is already
-    // visible. Do not take over a working offline shell with a mixed build.
-    const entry = FILES.find(url => url.startsWith('/_expo/static/js/web/entry-'));
-    const shell = await cache.match('/');
-    if (!entry || !shell || !(await shell.text()).includes(entry)) {
-      await caches.delete(CACHE);
-      throw new Error('Incomplete DietAgent shell update');
+    const name = PREFIX + VERSION;
+    const existing = await caches.has(name);
+    try {
+      await prepare(await caches.open(name), true);
+    } catch (error) {
+      // A re-published version may also be the last working release.
+      if (!existing) await caches.delete(name);
+      throw error;
     }
-    // A suspended standalone window can otherwise keep the old shell
-    // waiting indefinitely. Leave the live document and its drafts alone.
-    await self.skipWaiting();
   })());
 });
 
+async function state() {
+  const response = await caches.match(STATE, { cacheName: META });
+  return response ? response.json() : { selected: VERSION };
+}
+async function save(value) {
+  const cache = await caches.open(META);
+  await cache.put(STATE, new Response(JSON.stringify(value)));
+}
+
 self.addEventListener('activate', event => {
-  if (!FILES.length) return;
+  // Browsers also activate automatically once all old clients close.
+  // Only an explicit USE message may change an existing selection.
   event.waitUntil((async () => {
-    for (const name of await caches.keys()) {
-      if (name.startsWith(PREFIX) && name !== CACHE) await caches.delete(name);
+    const saved = await caches.match(STATE, { cacheName: META });
+    if (!saved) {
+      const legacy = (await caches.keys()).find(name => SHELL.test(name) && name.length === PREFIX.length + 16);
+      await save({ selected: VERSION, good: legacy?.slice(PREFIX.length) });
+    } else {
+      // A restored 16-digit legacy shell cannot display the new prompt.
+      // Give it the same cold-start migration on the next fixed release.
+      const { selected, failed } = await saved.json();
+      if (selected.length === 16 && failed !== VERSION) await save({ selected: VERSION, good: selected });
     }
     await self.clients.claim();
   })());
 });
 
+async function prune(current, clientId) {
+  const names = await caches.keys();
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  if (windows.some(win => win.id !== clientId) || self.registration.waiting || self.registration.installing) return;
+  const keep = [VERSION, current.selected, current.good, current.previous].map(v => PREFIX + v);
+  for (const name of names) {
+    if (SHELL.test(name) && !keep.includes(name)) await caches.delete(name);
+  }
+}
+
+async function handle(message, clientId) {
+  const current = await state();
+  const { selected, good, previous } = current;
+  if (message.type === 'STATUS') return {
+    version: VERSION, selected, fallback: good !== selected ? good : previous, failed: current.failed,
+  };
+  if (message.type === 'ACTIVATE' && message.version === VERSION) {
+    await prepare(await caches.open(PREFIX + VERSION), false, true);
+    await self.skipWaiting();
+    return {};
+  }
+  if (message.type === 'USE' && message.version === VERSION) {
+    await prepare(await caches.open(PREFIX + VERSION), false, true);
+    await save({ ...current, selected: VERSION, failed: undefined });
+    return {};
+  }
+  if (message.type === 'RECOVER' && message.version === selected) {
+    const fallback = good !== selected ? good : previous;
+    if (!fallback || !await caches.match('/', { cacheName: PREFIX + fallback })) throw Error('No fallback');
+    await save({ selected: fallback, good: fallback, failed: selected });
+    return {};
+  }
+  if (message.type === 'BOOT' && message.version === selected) {
+    if (selected !== good) {
+      current.previous = good;
+      current.good = selected;
+      await save(current);
+    }
+    await prune(current, clientId);
+  }
+  return {};
+}
+
+let messages = Promise.resolve();
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (!port || !event.source?.id) return;
+  messages = messages.then(() => handle(event.data, event.source.id))
+    .then(value => port.postMessage(value), error => port.postMessage({ error: String(error) }));
+  event.waitUntil(messages);
+});
+
+async function serve(path, navigation, request) {
+  const { selected, good, previous } = await state();
+  const cache = await caches.open(PREFIX + selected);
+  const list = await cache.match(manifestURL(selected));
+  const files = list ? (await list.json()).files : {};
+  if (navigation) {
+    // Expo routes share the application entry. Never persist URL parameters.
+    const route = path.endsWith('.html') ? path : path + '.html';
+    const key = files[route] ? route : '/';
+    if (files[key]) {
+      try {
+        const fresh = await download(key, files[key], 4500);
+        await cache.put(key, fresh.clone()).catch(() => {});
+        return fresh;
+      } catch { /* Offline, stale CDN or a different release awaiting approval. */ }
+    }
+    const local = (await cache.match(key)) || (await cache.match('/'));
+    if (local) return local;
+    const fallback = good !== selected ? good : previous;
+    const last = fallback && await caches.match('/', { cacheName: PREFIX + fallback });
+    if (last) return last;
+    // Storage eviction can leave the registration intact. Restore only an
+    // authenticated, complete export when the network is available again.
+    try {
+      const restored = await caches.open(PREFIX + VERSION);
+      await prepare(restored, false, true);
+      await save({ selected: VERSION });
+      return await restored.match('/');
+    } catch {
+      return new Response('暂时无法启动，请联网后重试。', { status: 503, headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+    }
+  }
+  if (immutable.test(path)) {
+    const hit = await cache.match(path);
+    if (hit) return hit;
+    // Tabs still executing an older entry can lazily load their own assets.
+    for (const name of await caches.keys()) {
+      if (!SHELL.test(name) || name === PREFIX + selected) continue;
+      const older = await caches.match(path, { cacheName: name });
+      if (older) return older;
+    }
+  }
+  if (files[path]) {
+    try {
+      const fresh = await download(path, files[path], 4500);
+      await cache.put(path, fresh.clone()).catch(() => {});
+      return fresh;
+    } catch (error) {
+      const cached = await cache.match(path);
+      if (cached) return cached;
+      throw error;
+    }
+  }
+  return (await cache.match(path)) || fetch(request);
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (!FILES.length || request.method !== 'GET' || request.headers.has('range')) return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  // All exported routes share a single client bundle. Don't cache query strings,
-  // API calls, user files or a second copy of the database.
-  const key = request.mode === 'navigate' ? '/' : url.pathname;
-  if (!FILES.includes(key)) return;
-  event.respondWith(caches.open(CACHE).then(async cache =>
-    (await cache.match(key)) || fetch(request)
-  ));
+  if (url.origin !== self.location.origin || request.method !== 'GET' || request.headers.has('range')) return;
+  const navigation = request.mode === 'navigate' || (url.pathname === '/' && !url.search);
+  if (!navigation && (url.search || !/^\/(?:assets\/|_expo\/|icons\/|manifest\.webmanifest$|favicon\.ico$)/.test(url.pathname))) return;
+  event.respondWith(serve(url.pathname, navigation, request));
 });
