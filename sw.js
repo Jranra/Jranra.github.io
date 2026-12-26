@@ -1,6 +1,6 @@
 // Built from one Expo export by scripts/precache-web.cjs. No business data here.
-const VERSION = 'eb54455e92d6d829c404';
-const MANIFEST_HASH = '9w/tGKyGnSkMrsx2IEvmYIFnIxjGVNjSWXtl3ZdEK+E=';
+const VERSION = '51b0f7862e4490ee7010';
+const MANIFEST_HASH = '4fO2Shd+mkjYaSc5cBFjx43BHASu8XAzZSE5FPr1P/E=';
 const PREFIX = 'dietagent-shell-';
 const SHELL = /^dietagent-shell-(?:[a-f0-9]{16}|[a-f0-9]{20})$/;
 const META = 'dietagent-pwa-meta-v1';
